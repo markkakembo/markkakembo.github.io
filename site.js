@@ -106,18 +106,19 @@
   seen.observe(canvas)
   tell(); label()
 
-  // Atlas map: GDP per tile, or the same tiles divided by population.
-  const show = person => {
-    $('perTile').classList.toggle('off', person)
-    $('perPerson').classList.toggle('off', !person)
-    $('perTile').setAttribute('aria-hidden', person)
-    $('perPerson').setAttribute('aria-hidden', !person)
-    $('showTile').setAttribute('aria-pressed', !person)
-    $('showPerson').setAttribute('aria-pressed', person)
+  const presets = document.querySelectorAll('[data-gap]')
+  const syncGap = () => presets.forEach(b => b.setAttribute('aria-pressed', b.dataset.gap === pore.value))
+  presets.forEach(b => b.onclick = () => {
+    pore.value = b.dataset.gap
+    pore.dispatchEvent(new Event('input'))
+  })
+  pore.addEventListener('input', syncGap)
+  syncGap()
+  $('reset').onclick = () => {
+    size()
+    presets[1].click()
+    draw()
   }
-  $('mapctl').hidden = false
-  $('showTile').addEventListener('click', () => show(false))
-  $('showPerson').addEventListener('click', () => show(true))
 
   // Unrelated protein pairs that each test calls linked, per 100, from the
   // epistasis-gap results table (rows: test; columns: 40, 120, 320 sequences).
@@ -126,11 +127,12 @@
   const pairs = $('pairs'), chosen = { test: 0, n: 1 }
   // A fixed scatter, so changing a setting adds or removes dots in place.
   const rank = Array.from({ length: 100 }, (_, i) => (i * 37 + 11) % 100)
-  pairs.append(...rank.map(() => document.createElement('i')))
+  pairs.append(...rank.map((_,i) => { const dot = document.createElement('i'); dot.style.transitionDelay = (i%20)*10+'ms'; return dot }))
   const paint = () => {
     const called = CALLED[chosen.test][chosen.n]
     rank.forEach((place, i) => pairs.children[i].classList.toggle('on', place < called))
     $('labsay').innerHTML = `${TEST[chosen.test]} calls <b class="nb">${called} in 100</b> linked.`
+    $('ratio').textContent = chosen.test ? "Near the 5% chance rate" : Math.round(called/5)+"× the 5% chance rate"
     for (const button of $('labctl').querySelectorAll('button')) {
       const key = button.dataset.test ? 'test' : 'n'
       button.setAttribute('aria-pressed', +button.dataset[key] === chosen[key])
@@ -150,48 +152,186 @@
 const projects = document.querySelectorAll('main > .case,main > .dark')
 const topics = [[1],[1,2],[2],[3],[4],[4]]
 const filters = document.querySelectorAll('.filters button')
+const one = selector => document.querySelector(selector)
+const all = selector => [...document.querySelectorAll(selector)]
+const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+function filter(index) {
+  filters.forEach((b,i) => b.setAttribute('aria-pressed', i === index))
+  projects.forEach((project,i) => {
+    project.hidden = !!index && !topics[i].includes(index)
+    project.classList.remove('adjacent')
+  })
+  const visible = [...projects].filter(p => !p.hidden)
+  visible.forEach((p,i) => p.classList.toggle('adjacent', i>0 && !p.matches('.dark') && !visible[i-1].matches('.dark')))
+  one('#total').textContent = visible.length+' of '+projects.length
+  track()
+}
 filters.forEach((button,index) => button.onclick = () => {
-  filters.forEach(b => b.setAttribute('aria-pressed', b === button))
-  projects.forEach((project,i) => project.hidden = index !== 0 && !topics[i].includes(index))
+  if (!reduced.matches && document.startViewTransition) document.startViewTransition(() => filter(index))
+  else filter(index)
 })
-document.querySelector('#demo').onclick = () => document.querySelector('dialog').showModal()
-
-const overlap = document.querySelector('.overlap')
-overlap.onclick = () => {
-  const range = document.querySelector('#range')
-  range.hidden = !range.hidden
-  overlap.setAttribute('aria-pressed', String(!range.hidden))
-  overlap.textContent = range.hidden ? 'Highlight overlapping scores' : 'Hide overlapping scores'
-}
-
-const gallery = document.querySelector('#gallery')
-if (gallery) {
-  const photos = [['poster.webp','Presenting the PD app study']]
-  const image = gallery.querySelector('img')
-  const [prev,next] = gallery.querySelectorAll('.pager button')
-  let current = 0
-  function displayPhoto(index) {
-    current = (index + photos.length) % photos.length
-    const [src,description] = photos[current]
-    image.src = src
-    image.alt = description
-    gallery.querySelector('span').textContent = description + ' · ' + (current+1) + ' / ' + photos.length
-    prev.hidden = next.hidden = photos.length === 1
-  }
-  document.querySelector('#expand').onclick = () => { displayPhoto(0); gallery.showModal() }
-  prev.onclick = () => displayPhoto(current-1)
-  next.onclick = () => displayPhoto(current+1)
-  gallery.onkeydown = e => {
-    if(e.key === 'ArrowLeft') prev.click()
-    if(e.key === 'ArrowRight') next.click()
-  }
-}
-
 function revealLinkedProject() {
-  const project = Array.from(projects).find(item => '#' + item.id === location.hash)
-  if (project && project.hidden) {
-    filters[0].click()
+  const project = [...projects].find(item => item.id && '#'+item.id === location.hash)
+  if (project?.hidden) {
+    filter(0)
     project.scrollIntoView()
   }
 }
 window.addEventListener('hashchange', revealLinkedProject)
+all('a[href^="#"]').forEach(a => a.addEventListener('click', () => {
+  if(document.getElementById(a.hash.slice(1))?.hidden) filter(0)
+}))
+
+const modal = one('#dialysisDialog')
+one('#demo').onclick = () => modal.showModal()
+modal.addEventListener('click', e => {
+  const r = modal.getBoundingClientRect()
+  if (e.target === modal && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) modal.close()
+})
+
+const score = one('#pdScore'), chart = one('.tube')
+score.oninput = () => {
+  const n = +score.value
+  const a = n >= 8 && n <= 30.3, b = n >= 24 && n <= 40.3
+  chart.style.setProperty('--score',n*2+'%')
+  one('#score').textContent = n.toFixed(1)+'%'
+  one('#range').textContent = a && b ? 'Within both ranges. The score alone cannot distinguish the groups.'
+    : a ? 'Within the range of the 113 bags from asymptomatic visits only.'
+    : b ? 'Within the range of the four other bags only.' : 'Outside both observed ranges.'
+}
+function pointScore(e) {
+  const r = chart.getBoundingClientRect()
+  score.value = 50*(e.clientX-r.left)/r.width
+  score.oninput()
+}
+chart.onpointerdown = e => { chart.setPointerCapture(e.pointerId); pointScore(e) }
+chart.onpointermove = e => { if(chart.hasPointerCapture(e.pointerId)) pointScore(e) }
+score.oninput()
+
+function choose(selector, action) {
+  const buttons = all(selector+' button')
+  buttons.forEach((b,i) => b.onclick = () => {
+    buttons.forEach(other => other.setAttribute('aria-pressed',other === b))
+    action(i)
+  })
+  buttons[0].click()
+}
+// Ensembl 1000GENOMES:phase_3 pooled AFR, independent of the five displayed panels.
+const variants = [
+  ['rs73885319',25.9,'0.3865','Local selection'],
+  ['rs71785313',12.9,'0.0512','Local selection'],
+  ['rs1050828',13.5,'0.1099','Local selection'],
+  ['rs334',10,'0.0020','Balancing selection'],
+  ['rs2814778',96.4,'0.0000','Near fixation'],
+  ['rs145946881',1.3,'0.0812','Local selection']
+]
+const matrix = one('.mx')
+const afr = document.createElement('th')
+afr.textContent = 'AFR (%)'
+afr.scope = 'col'
+matrix.tHead.rows[0].append(afr)
+all('.mx tbody tr').forEach((row,i) => {
+  const [rs,freq,fst,regime] = variants[i]
+  const cell = row.insertCell()
+  cell.innerHTML = '<i></i><span>'+freq.toFixed(1)+'</span>'
+  cell.style.setProperty('--v', Math.sqrt(freq/100))
+  const th = row.cells[0], button = document.createElement('button')
+  button.className = 'locus-btn'
+  button.append(...th.childNodes)
+  th.append(button)
+  row.onclick = () => {
+    all('.locus-btn').forEach(b => b.setAttribute('aria-pressed',b === button))
+    const ratio = (+fst/0.008).toFixed(1)
+    one('#locus').textContent = rs+' · '+regime+' hypothesis. Maximum FST '+fst+' ('+ratio+'× benchmark).'+
+      (i<2 ? ' Under Hardy–Weinberg assumptions, estimated shares with two APOL1 risk copies range from 28.0% in the Nigerian samples to 2.1% in the Kenyan sample. These are genotype estimates, not disease rates.' : '')
+  }
+})
+choose('#genCtl', pooled => {
+  for (const row of matrix.rows) Array.from(row.cells).forEach((c,i) => c.hidden = i>0 && (pooled ? i!==6 : i===6))
+  matrix.classList.toggle('pooled', !!pooled)
+  one('#poolNote').textContent = pooled ? '1000 Genomes Phase 3 AFR includes diaspora samples beyond these five populations. Choose a variant below.' : 'Select a variant to explore population differences.'
+})
+one('.locus-btn').click()
+
+const split = one('#mapSplit')
+const modes = all('#mapctl button')
+split.oninput = () => {
+  const n = +split.value
+  one('.lay').style.setProperty('--split',n+'%')
+  one('#perTile').setAttribute('aria-hidden',n===0)
+  one('#perPerson').setAttribute('aria-hidden',n===100)
+  one('.tileTag').hidden = n<35
+  one('.personTag').hidden = n>65
+  split.setAttribute('aria-valuetext', n+'% GDP per tile, '+(100-n)+'% per person')
+  modes.forEach((b,i)=>b.setAttribute('aria-pressed',i===(n===100?0:n===0?2:1)))
+}
+modes.forEach((b,i) => b.onclick = () => { split.value = [100,50,0][i]; split.oninput() })
+split.oninput()
+for (const [label,n,color] of [['Unchanged',1684,'#9bb8ee'],['Accepted',415,'#51d8ba'],['Refused',32,'#ff876b'],['Held',8,'#ffda74']]) {
+  const segment = document.createElement('i'), item = document.createElement('li')
+  segment.style.flexGrow = n
+  segment.style.background = color
+  item.style.setProperty('--key',color)
+  item.textContent = label+' '+n.toLocaleString('en-US')
+  one('.audit').append(segment)
+  one('#counts').append(item)
+}
+
+// BCE years decrease with time. Each layer can occupy any year in its interval.
+const layers = [[1611,1611],[1586,1586],[1555,1562],[1550,1550],[1538,1538]]
+const axis = year => (1630-year)/120*100+'%'
+function dateLayers() {
+  const c = one('#carbon').selectedIndex, k = one('#king').selectedIndex
+  const [low,high] = [[1510,1610],[1600,1627],[1510,1630]][c]
+  const limit = Math.min(high,[1569,1538,1630][k])
+  const possible = layers.map(([a,b]) => Math.max(a,low)<=Math.min(b,limit))
+  const count = possible.filter(Boolean).length
+  const plot = one('.thera')
+  plot.style.setProperty('--start',axis(Math.max(low,limit)))
+  plot.style.setProperty('--end',axis(Math.min(low,limit)))
+  plot.classList.toggle('conflict',!count)
+  plot.classList.toggle('unique',count===1)
+  all('.thera li').forEach((row,i) => {
+    const [a,b] = layers[i], dot = row.querySelector('i')
+    dot.style.left = axis((a+b)/2)
+    dot.style.width = (b-a)/120*100+'%'
+    row.classList.toggle('in', possible[i])
+    row.querySelector('em').textContent = !count ? 'Conflict' : !possible[i] ? 'Ruled out' : count===1 ? 'Required' : 'Possible'
+  })
+  const verdict = !count ? 'Contradiction. The date windows cannot overlap. Hatching marks the gap.'
+    : count===1 ? 'Proved within this model only. '+(possible[0] ? '1611' : 'About 1538')+' BCE is the sole surviving layer.'
+    : 'Undecided. '+count+' layers remain possible.'
+  one('#verdict').textContent = ['2023 · 1610–1510 BCE. ','2006 · 1627–1600 BCE. ','No radiocarbon limit. '][c]+verdict+
+    (!c && k===2 ? ' The 1611 exclusion depends on a single year and is fragile.' : '')
+}
+one('#carbon').onchange = one('#king').onchange = dateLayers
+dateLayers()
+choose('#unsettledSample', index => all('#unsettledSample article').forEach((a,i) => a.hidden = i!==index))
+
+const links = all('nav a')
+function track() {
+  const max = document.documentElement.scrollHeight-innerHeight
+  one('#progress').style.transform = 'scaleX('+Math.min(1,scrollY/Math.max(max,1))+')'
+  const active = scrollY >= max-2 ? links.at(-1) : links.filter(a => one(a.hash).getBoundingClientRect().top<=125).pop()
+  links.forEach(a => {
+    if(a===active) a.setAttribute('aria-current','location')
+    else a.removeAttribute('aria-current')
+  })
+}
+window.addEventListener('scroll',track,{passive:true})
+window.addEventListener('resize',track)
+window.addEventListener('load',track)
+filter(0)
+one('#copyMail').onclick = async () => {
+  const status = one('.copy-wrap span'), email = one('.mail')
+  try {
+    await navigator.clipboard.writeText(email.textContent.trim())
+    status.textContent = 'Copied'
+  } catch {
+    const range = document.createRange()
+    range.selectNodeContents(email)
+    getSelection().removeAllRanges()
+    getSelection().addRange(range)
+    status.textContent = 'Email selected. Use Copy.'
+  }
+}

@@ -7,11 +7,12 @@
 <meta name="description" content="Mark Kakembo is a biochemist in kidney research who also builds open-source software for genomics and public data.">
 <meta property="og:title" content="Mark Kakembo">
 <meta property="og:description" content="Biochemist in kidney research. Builder of open-source software.">
-<link rel="stylesheet" href="style.css?v=essay2">
+<link rel="stylesheet" href="style.css?v=explore1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Crect width='50' height='50' rx='10' fill='%231946d6'/%3E%3Ctext x='5' y='39' font-size='40' fill='white'%3EM%3C/text%3E%3C/svg%3E">
 </head>
-<body>
-<header id="top"><a class="logo" href="#top" aria-label="Mark Kakembo home">MK<span>.</span></a>
-<nav aria-label="Main"><a href="#work">Work</a><a href="#publications">Publications</a><a href="#about">About</a><a href="#contact">Contact ↗</a></nav></header>
+<body id="top">
+<header id="mast"><a class="logo" href="#top" aria-label="Mark Kakembo home">MK<span>.</span></a>
+<nav aria-label="Main"><a href="#work">Work</a><a href="#publications">Publications</a><a href="#about">About</a><a href="#contact">Contact ↗</a></nav><i id="progress"></i></header>
 <main>
 <section class="intro">
 <div class="copy">
@@ -26,7 +27,7 @@
 </div>
 <div class="art" aria-hidden="true"><img src="helix.webp" alt=""><span>FIG. 01 &nbsp; / &nbsp; DNA HELIX</span></div>
 </section>
-<div class="lead" id="work"><h2>Selected work</h2><div class="filters" role="group" aria-label="Filter projects"><button aria-pressed="true">All</button><button aria-pressed="false">Kidney research</button><button aria-pressed="false">Genomics</button><button aria-pressed="false">Public data</button><button aria-pressed="false">History</button></div></div>
+<div class="lead" id="work"><h2>Selected work <small id="total" role="status">6 of 6</small></h2><div class="filters" role="group" aria-label="Filter projects"><button aria-pressed="true">All</button><button aria-pressed="false">Kidney research</button><button aria-pressed="false">Genomics</button><button aria-pressed="false">Public data</button><button aria-pressed="false">History</button></div></div>
 <section class="case pd" id="pd">
   <div class="study">
   <figure class="vis fluid" role="img" aria-label="Cloudiness scores from the lab test, from 0 to 50 percent. 113 bags without symptoms scored 8.0 to 30.3, with a mean of 18.9 and a standard deviation of 3.6. The other four bags scored 24.0 to 40.3.">
@@ -34,13 +35,17 @@
       <div class="rg" style="left:16%;width:44.6%"><em style="left:32.7%;width:32.3%"></em><b style="left:48.9%"></b></div>
       <div class="rg hot" style="left:48%;width:32.6%"></div>
       <p style="left:16%;bottom:78%">113 bags, no symptoms</p>
-      <p style="left:48%;bottom:38%">4 other bags, 2 with peritonitis</p>
+      <p style="left:48%;top:85%">4 other bags</p>
     </div>
     <div class="ax"><span style="left:0">0%<em>, clear</em></span><span style="left:20%">10</span><span style="left:40%">20</span><span style="left:60%">30</span><span style="left:80%">40</span><span style="left:100%">50%<em>, cloudy</em></span></div>
-    <figcaption>Bars show the full range of scores. The line is the mean, and the blue band is one standard deviation either side.</figcaption>
+    <figcaption>Bars show the full range of scores. The dark mark and blue band show the mean ± one standard deviation for the 113 bags. The dashed band marks overlap (24–30.3%).</figcaption>
   </figure>
-  <button class="overlap" aria-pressed="false">Highlight overlapping scores</button>
-  <p id="range" hidden>Both ranges include scores from 24.0% to 30.3%. A reading in that interval alone can’t distinguish the groups.</p>
+  <div class="probe">
+    <label for="pdScore">Try a cloudiness score</label> <output for="pdScore" id="score"></output>
+    <input type="range" id="pdScore" min="0" max="50" step="0.1" value="26.7" aria-describedby="range">
+    <p id="range" aria-live="polite"></p>
+    <small>Only two bags came from diagnosed cases (32.3% and 40.3%). These ranges cannot establish a diagnostic threshold.</small>
+  </div>
   </div>
   <div class="txt">
     <div class="eyebrow">ASN Kidney Week 2025 · Poster 0427</div>
@@ -53,11 +58,13 @@
 </section>
 
 <section class="case flip">
-  <div class="vis grid"><table class="mx"><caption>Frequency of six gene variants, in %</caption><thead><tr><th><span class="sr">Variant</span></th><th scope="col">Esan<small>Nigeria</small></th><th scope="col">Yoruba<small>Nigeria</small></th><th scope="col">Mandinka<small>The Gambia</small></th><th scope="col">Mende<small>Sierra Leone</small></th><th scope="col">Luhya<small>Kenya</small></th></tr></thead><tbody><tr class=hot><th scope="row">APOL1 G1<small>kidney risk</small></th><td><i style="--v:70%"></i><span>49</span></td><td><i style="--v:61%"></i><span>38</span></td><td><i style="--v:49%"></i><span>24</span></td><td><i style="--v:35%"></i><span>12</span></td><td><i style="--v:24%"></i><span>5.6</span></td></tr><tr class=hot><th scope="row">APOL1 G2<small>kidney risk</small></th><td><i style="--v:34%"></i><span>12</span></td><td><i style="--v:28%"></i><span>7.9</span></td><td><i style="--v:44%"></i><span>19</span></td><td><i style="--v:43%"></i><span>18</span></td><td><i style="--v:30%"></i><span>9.1</span></td></tr><tr><th scope="row">G6PD A−<small>malaria</small></th><td><i style="--v:40%"></i><span>16</span></td><td><i style="--v:46%"></i><span>21</span></td><td><i style="--v:20%"></i><span>4.1</span></td><td><i style="--v:27%"></i><span>7.0</span></td><td><i style="--v:42%"></i><span>18</span></td></tr><tr><th scope="row">HbS<small>sickle cell</small></th><td><i style="--v:35%"></i><span>12</span></td><td><i style="--v:37%"></i><span>14</span></td><td><i style="--v:34%"></i><span>12</span></td><td><i style="--v:35%"></i><span>12</span></td><td><i style="--v:32%"></i><span>10</span></td></tr><tr><th scope="row">Duffy-null<small>malaria</small></th><td><i style="--v:100%"></i><span>100</span></td><td><i style="--v:100%"></i><span>99.5</span></td><td><i style="--v:100%"></i><span>100</span></td><td><i style="--v:100%"></i><span>100</span></td><td><i style="--v:100%"></i><span>100</span></td></tr><tr><th scope="row">Lactase<small>milk digestion</small></th><td><i style="--v:0%"></i><span>0</span></td><td><i style="--v:0%"></i><span>0</span></td><td><i style="--v:0%"></i><span>0</span></td><td><i style="--v:0%"></i><span>0</span></td><td><i style="--v:29%"></i><span>8.6</span></td></tr></tbody></table></div>
+  <div class="vis grid"><div class="switch" id="genCtl"><button>5 populations</button><button>Pooled AFR</button></div>
+<p id="poolNote" class="note"></p><table class="mx"><caption>Frequency of six gene variants, in %</caption><thead><tr><th><span class="sr">Variant</span></th><th scope="col">Esan<small>Nigeria</small></th><th scope="col">Yoruba<small>Nigeria</small></th><th scope="col">Mandinka<small>The Gambia</small></th><th scope="col">Mende<small>Sierra Leone</small></th><th scope="col">Luhya<small>Kenya</small></th></tr></thead><tbody><tr class=hot><th scope="row">APOL1 G1<small>kidney risk</small></th><td><i style="--v:70%"></i><span>49.5</span></td><td><i style="--v:61%"></i><span>38</span></td><td><i style="--v:49%"></i><span>24</span></td><td><i style="--v:35%"></i><span>12</span></td><td><i style="--v:24%"></i><span>5.6</span></td></tr><tr class=hot><th scope="row">APOL1 G2<small>kidney risk</small></th><td><i style="--v:34%"></i><span>12</span></td><td><i style="--v:28%"></i><span>7.9</span></td><td><i style="--v:44%"></i><span>19</span></td><td><i style="--v:43%"></i><span>18</span></td><td><i style="--v:30%"></i><span>9.1</span></td></tr><tr><th scope="row">G6PD A−<small>malaria</small></th><td><i style="--v:40%"></i><span>16</span></td><td><i style="--v:46%"></i><span>21</span></td><td><i style="--v:20%"></i><span>4.1</span></td><td><i style="--v:27%"></i><span>7.0</span></td><td><i style="--v:42%"></i><span>18</span></td></tr><tr><th scope="row">HbS<small>sickle cell</small></th><td><i style="--v:35%"></i><span>12</span></td><td><i style="--v:37%"></i><span>14</span></td><td><i style="--v:34%"></i><span>12</span></td><td><i style="--v:35%"></i><span>12</span></td><td><i style="--v:32%"></i><span>10</span></td></tr><tr><th scope="row">Duffy-null<small>malaria</small></th><td><i style="--v:100%"></i><span>100</span></td><td><i style="--v:100%"></i><span>99.5</span></td><td><i style="--v:100%"></i><span>100</span></td><td><i style="--v:100%"></i><span>100</span></td><td><i style="--v:100%"></i><span>100</span></td></tr><tr><th scope="row">Lactase<small>milk digestion</small></th><td><i style="--v:0%"></i><span>0</span></td><td><i style="--v:0%"></i><span>0</span></td><td><i style="--v:0%"></i><span>0</span></td><td><i style="--v:0%"></i><span>0</span></td><td><i style="--v:29%"></i><span>8.6</span></td></tr></tbody></table><div class="detail" id="locus" aria-live="polite"></div>
+<small>F<sub>ST</sub> measures population differentiation. The 0.0080 genome-wide benchmark uses a separate Yoruba–Luhya comparison. Selection is an interpretation, not a proven cause.</small></div>
   <div class="txt">
-    <h3>One continent, very different kidney risk</h3>
-    <p>I compared six gene variants across five African reference populations. Sickle cell and Duffy-null barely change. APOL1 G1, which raises kidney-disease risk, falls from 49% in the Esan to 5.6% in the Luhya.</p>
-    <p>For this gene, “African ancestry” is too broad a category to guide a study or a clinic.</p>
+    <h3>How kidney risk variants vary across Africa</h3>
+    <p>I compared six gene variants across five African reference populations. Sickle cell and Duffy-null barely change. APOL1 G1, which raises kidney-disease risk, falls from 49.5% in the Esan to 5.6% in the Luhya.</p>
+    <p>A pooled frequency can hide local differences. These samples cannot predict an individual’s kidney risk.</p>
     <dl><div><dt>Variants</dt><dd>6</dd></div><div><dt>Populations</dt><dd>5</dd></div><div><dt>African countries sampled</dt><dd>4 of 55</dd></div></dl>
     <p class="go"><a href="https://github.com/markkakembo/Genomics-plays/tree/main/projects/2026-12-05-african-gradients">See the method and code</a></p>
   </div>
@@ -65,7 +72,7 @@
 
 <section class="case">
   <figure class="vis lab">
-    <div class="labtop"><p id="labsay">The obvious test calls <b class="nb">69 in 100</b> linked.</p></div>
+    <div class="labtop"><p id="labsay">The obvious test calls <b class="nb">69 in 100</b> linked.</p><small id="ratio"></small></div>
     <div class="pairs" id="pairs" role="img" aria-label="100 dots, one per pair of unrelated protein sites. Coral dots are pairs the test wrongly calls linked."></div>
     <div class="controls" id="labctl" hidden>
       <div><span id="lt">Test</span><div class="views" role="group" aria-labelledby="lt"><button type="button" data-test="0" aria-pressed="true">Shuffle the data</button><button type="button" data-test="1" aria-pressed="false">Use the family tree</button></div></div>
@@ -86,14 +93,16 @@
     <figure class="vis map">
       <div class="lay">
         <img id="perTile" src="map-tiles.webp" width="972" height="1022" alt="Africa drawn in small glowing hexagons shaded by estimated GDP, bright around cities, the Nile and West Africa.">
-        <img id="perPerson" class="off" src="map-per-person.webp" width="972" height="1022" alt="The same map divided by population. Local detail is gone and each country is one flat shade." aria-hidden="true">
+        <img id="perPerson"  src="map-per-person.webp" width="972" height="1022" alt="The same map divided by population. Local detail is gone and each country is one flat shade." aria-hidden="true">
+        <span class="tileTag">GDP per tile</span><span class="personTag">Per person</span>
+        <i id="divider"></i><input id="mapSplit" type="range" aria-label="Share showing GDP per tile" value="50">
       </div>
     </figure>
     <div class="txt">
       <h3>40,137 local figures, 53 real ones</h3>
       <p>Ubuntu Atlas is a public map of published data for all 55 African Union members. I led its development using AI coding tools.</p>
       <p>One layer seemed to show local GDP. Divide it by population and the detail vanishes: each country had a single total, shared out by where people live. The map now says so.</p>
-      <div class="views" id="mapctl" role="group" aria-label="Map view" hidden><button type="button" id="showTile" aria-pressed="true">GDP per tile</button><button type="button" id="showPerson" aria-pressed="false">Divide by population</button></div>
+      <div class="views" id="mapctl" role="group" aria-label="Map view"><button type="button" id="showTile" aria-pressed="true">GDP per tile</button><button id="split">Split</button><button type="button" id="showPerson" aria-pressed="false">Per person</button></div>
       <p class="key">Brighter means more. The darkest tiles have no figure.</p>
       <p class="go"><a href="https://markkakembo.github.io/Ubuntu-atlas-/hex-map.html">Open the atlas</a><a href="https://markkakembo.github.io/Ubuntu-atlas-/checks.html">Test results</a><a href="https://github.com/markkakembo/Ubuntu-atlas-">Code</a></p>
     </div>
@@ -108,13 +117,16 @@
         <tr><th scope="row">Extreme poverty</th><td>Living under $2.15 a day</td><td>The figures were for $3.00 a day</td></tr>
       </tbody>
     </table>
-    <p class="rule">All three are fixed. Updates now go through written rules, and no language model decides which figures change. In one run of 2,139 readings, 1,684 were unchanged, 415 updates were accepted, 32 were refused and 8 were held for a person to review.</p>
+    <div class="rule"><p>All three are fixed. Written rules govern updates. Here’s how one run handled 2,139 readings.</p><div class="audit" aria-hidden="true"></div><ul id="counts"></ul></div>
   </div>
 </section>
 
 <section class="case">
   <figure class="vis thera">
-    <p class="cap">Could this ice-core layer be the eruption?</p>
+    <div id="theractl">
+<label>Radiocarbon range<select id="carbon"><option>2023</option><option>2006</option><option>Off</option></select></label>
+<label>New Kingdom start<select id="king"><option>Either view</option><option>After 1540 BCE</option><option>Off</option></select></label></div>
+<p class="cap">Could this ice-core layer be the eruption?</p>
     <ul>
       <li><b>1611 BCE</b><span class="tr"><i style="left:8.2%"></i></span><em>Ruled out</em></li>
       <li><b>1586</b><span class="tr"><i style="left:30.9%"></i></span><em>Ruled out</em></li>
@@ -122,20 +134,20 @@
       <li class="in"><b>1550</b><span class="tr"><i style="left:63.6%"></i></span><em>Possible</em></li>
       <li class="in"><b>About 1538</b><span class="tr"><i style="left:74.5%"></i></span><em>Possible</em></li>
     </ul>
-    <p class="yr" aria-hidden="true"><span>1620</span><span>1510 BCE</span></p>
-    <figcaption>The shaded band is what two published premises allow: the radiocarbon range, and an eruption after Egypt’s New Kingdom began. It assumes the eruption left one of these layers.</figcaption>
+    <p class="yr" aria-hidden="true"><span>1630</span><span>1510 BCE</span></p>
+    <figcaption><div id="verdict" class="detail" aria-live="polite"></div>Assume the eruption left one listed layer. Shading shows the allowed years, treating 95.4% ranges as hard limits and “about 1538” as exact. Verdicts apply only to this model.</figcaption>
   </figure>
   <div class="txt">
     <h3>Dating the eruption of Thera</h3>
     <p>When did the Thera volcano erupt? I built a prototype that takes a claim and its evidence and says whether the claim is proved, ruled out, undecided or built on a contradiction. A proof checker has to accept each verdict.</p>
-    <p>For Thera, three dates survive. More arguing won’t separate them, but new evidence could. No specialist has reviewed it yet.</p>
+    <p>With the default assumptions, three candidates survive. More arguing won’t separate them, but new evidence could. No specialist has reviewed it yet.</p>
     <p>It also shows that 28 statements about reigns in 1 and 2 Kings can’t all be true if no two reigns overlapped.</p>
     <p class="go"><a href="https://github.com/markkakembo/Genomics-plays/tree/main/projects/2026-12-22-evidence-kernel">See the method and code</a></p>
   </div>
 </section>
 
 <section class="case flip" id="unsettled">
-  <a class="vis shot" href="https://claude.ai/artifact/AwqSwPpyz2Aviby6Wi2piQ" aria-label="Open Unsettled"><img src="unsettled.webp" width="1600" height="1000" alt="Unsettled home page: a globe marking the places its open questions come from."></a>
+  <div class="vis" id="unsettledSample"><div class="switch"><button>Black Death</button><button>Ajami</button><button>AI minds</button></div><article hidden><h4>Did the Black Death cross the Sahara?</h4><p>Settlements emptied and plague strains hint at it. No ancient DNA has confirmed it.</p><strong>What would settle it</strong><ul><li>Plague DNA is recovered from securely dated fourteenth-century remains south of the Sahara, and a second laboratory confirms it.</li><li>Or enough well-preserved remains test negative that a large epidemic becomes unlikely, by a threshold set in advance.</li></ul><strong>What wouldn’t count</strong><p>Abandoned towns alone. War, drought and trade shifts also empty towns.</p></article><article hidden><h4>Can machines read West Africa’s Ajami manuscripts?</h4><p>African languages in Arabic script fill huge collections that few people can search.</p><strong>What would settle it</strong><ul><li>Character error falls below 10 percent on scribes the system never saw in training.</li><li>Results are reported separately for each language.</li><li>Fluent readers confirm the output is good enough to search and catalogue.</li></ul><strong>What wouldn’t count</strong><p>High accuracy on pages by the same scribes used in training.</p></article><article hidden><h4>How would we know if an AI were conscious?</h4><p>There is a checklist. There is no agreement that a checklist can work.</p><strong>What would settle it</strong><ul><li>Supporters and critics agree on what each sign would show, before any system is scored.</li><li>Independent raters score the same systems and largely agree.</li><li>The method gives sensible answers for people, animals and simple programs.</li></ul><strong>What wouldn’t count</strong><p>A chatbot saying that it is conscious, or saying that it is not.</p></article></div><a class="shot" hidden href="https://claude.ai/artifact/AwqSwPpyz2Aviby6Wi2piQ" aria-label="Open Unsettled"><img src="unsettled.webp" width="1600" height="1000" alt="Unsettled home page: a globe marking the places its open questions come from."></a>
   <div class="txt">
     <h3>Forty questions nobody has settled</h3>
     <p>Unsettled collects open problems in history, literature, philosophy and psychology. Did the Black Death cross the Sahara? Can machines read West Africa’s Ajami manuscripts? How would we know if an AI were conscious?</p>
@@ -214,17 +226,18 @@
 
 <footer id="contact">
   <h2>Let’s talk</h2>
-  <a class="mail" href="mailto:markoskakembo@gmail.com">markoskakembo@gmail.com</a>
+  <a class="mail" href="mailto:markoskakembo@gmail.com">markoskakembo@gmail.com</a><div class="copy-wrap"><button id="copyMail">Copy email</button><span role="status"></span></div>
   <div class="acts"><a class="btn two" href="Mark-Kakembo-Resume.pdf">Résumé (PDF)</a><a class="btn two" href="https://www.linkedin.com/in/mark-kakembo-6b0681203">LinkedIn</a><a class="btn two" href="https://github.com/markkakembo">GitHub</a></div>
 </footer>
-<dialog aria-labelledby="model"><form method="dialog"><h3 id="model">Dialysis model</h3><button aria-label="Close">×</button></form><div class="flow">Blood ↑ <span>Dialysis fluid ↓</span></div><canvas id="cell" aria-hidden="true"></canvas><div class="panel">
+<dialog id="dialysisDialog" aria-labelledby="model"><form method="dialog"><h3 id="model">Dialysis model</h3><button aria-label="Close">×</button></form><div class="flow">Blood ↑ <span>Dialysis fluid ↓</span></div><canvas id="cell" aria-hidden="true"></canvas><div class="panel">
     <div class="ph"><label for="pore">Membrane pore size</label><button type="button" id="play">Pause</button></div>
+    <div class="switch" id="presets"><button data-gap="7">Tight</button><button data-gap="13">Target</button><button data-gap="24">Leaky</button><button id="reset">Reset</button></div>
     <input type="range" id="pore" min="6" max="30" value="13" aria-describedby="tell">
     <p id="tell" aria-live="polite"></p>
     <ul><li><i class="u"></i>Urea <b id="n0">0</b></li><li><i class="m"></i>Mid-size toxins <b id="n1">0</b></li><li><i class="a"></i>Albumin <b id="n2">0</b></li></ul>
     <small>Molecules removed. A teaching sketch, not to scale.</small>
   </div>
 </dialog>
-<script src="site.js?v=essay2"></script>
+<script src="site.js?v=explore1"></script>
 </body>
 </html>

@@ -407,3 +407,30 @@ button:active{transform:scale(.98)}
  dialog[open]{opacity:1;transform:none}
  @starting-style{dialog[open]{opacity:0;transform:translateY(12px)}}
 }
+
+/* Career and ventures */
+.career,.ventures{border-top:1px solid var(--rule)}
+.career h2+p,.ventures h2+p{margin-top:10px}
+.career a,.ventures a{display:inline-block;color:var(--blue);margin-top:14px;padding:6px 0}
+.timeline{margin:0;padding:0 0 0 8px;list-style:none}
+.timeline li{position:relative;padding:0 0 42px 32px;border-left:1px solid #b6c6eb}
+.timeline li:last-child{padding-bottom:0;border-color:transparent}
+.timeline li:before{content:'';position:absolute;top:6px;left:-6px;width:11px;height:11px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 5px var(--mist)}
+.period{display:block;color:var(--blue);font:13px/1.6 monospace;letter-spacing:.03em}
+.timeline h3,.ventures h3{margin:7px 0;font-size:clamp(26px,2.45vw,36px)}
+.org{font-weight:500;margin:0 0 14px}
+.roles dt{margin:20px 0 5px}
+.roles small{margin-left:6px;color:var(--blue);white-space:nowrap}
+.roles dd,.org+p,.ventures h3+p:not(.org){color:var(--soft);max-width:39em}
+.ventures{background:#f7f8fc}
+.ventures article+article{margin-top:30px;padding-top:30px;border-top:1px solid var(--rule)}
+@media(min-width:901px){.next div{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){
+ #mast{padding:6px 4vw;gap:3px}
+ #mast nav{display:grid;grid-template-columns:repeat(3,1fr);gap:0 8px;font-size:13px;width:81%}
+ #mast nav a{justify-content:center;min-height:36px}
+ html{scroll-padding-top:96px}
+ .timeline li{padding-left:19px}
+ .roles small{display:block;margin:4px 0}
+}
+.timeline .roles dd{font:400 17px/1.55 Geist,system-ui,sans-serif;letter-spacing:normal}

@@ -7,7 +7,7 @@
 <meta name="description" content="Mark Kakembo is a biochemist in kidney research who also builds open-source software for genomics and public data.">
 <meta property="og:title" content="Mark Kakembo">
 <meta property="og:description" content="Biochemist in kidney research. Builder of open-source software.">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=essay2">
 </head>
 <body>
 <header id="top"><a class="logo" href="#top" aria-label="Mark Kakembo home">MK<span>.</span></a>
@@ -17,10 +17,11 @@
 <div class="copy">
 <div class="eyebrow">Biochemist &amp; software developer</div>
 <h1>Mark<br><em>Kakembo</em></h1>
-<p class="question">How free are you to choose if someone else holds all the facts?</p>
-<p>I grew up in Uganda, where a trader might know what a crop sold for in the next town while the farmer who grew it had to take the trader’s word for it.</p>
-<p>Today I study kidney disease in New York and write open-source software. That farmer is still on my mind. I’m exploring entrepreneurship with a tool I’ve prototyped to help growers check a price, its date and its source before agreeing to sell.</p>
-<p>Off the clock, I’m drawn to football and to books about history and philosophy. I like a book that leaves me arguing with the author long after I’ve closed it.</p>
+<p class="question">When does a discovery reach the person it was made for?</p>
+<p>I grew up in Uganda. Today I run two research labs in New York, where I study kidney disease. I use mass spectrometry to study molecules in patient samples. How much of that work could I take home if I had to leave the instruments here?</p>
+<p>That question has a lot to do with why I’m studying bioinformatics and why I’m drawn to biotech entrepreneurship. I’d like to build a diagnostic test a community hospital in Uganda could afford to run on an ordinary Tuesday.</p>
+<p>One place I’ve started is with the light sensor in a phone. <a href="#pd">We tested whether it could measure cloudiness in dialysis fluid</a>, an early warning sign of infection.</p>
+<p class="personal"><a href="#questions">On farming, books and football ↓</a></p>
 <div class="acts"><a class="btn" href="#work">Explore work <span>↓</span></a><a class="btn two" href="Mark-Kakembo-Resume.pdf">Résumé <span>↗</span></a></div>
 </div>
 <div class="art" aria-hidden="true"><img src="helix.webp" alt=""><span>FIG. 01 &nbsp; / &nbsp; DNA HELIX</span></div>
@@ -80,7 +81,7 @@
   </div>
 </section>
 
-<section class="dark">
+<section class="dark" id="atlas">
   <div class="case flip">
     <figure class="vis map">
       <div class="lay">
@@ -133,7 +134,7 @@
   </div>
 </section>
 
-<section class="case flip">
+<section class="case flip" id="unsettled">
   <a class="vis shot" href="https://claude.ai/artifact/AwqSwPpyz2Aviby6Wi2piQ" aria-label="Open Unsettled"><img src="unsettled.webp" width="1600" height="1000" alt="Unsettled home page: a globe marking the places its open questions come from."></a>
   <div class="txt">
     <h3>Forty questions nobody has settled</h3>
@@ -167,12 +168,22 @@
   </ul>
 </section>
 
-<section class="why" id="why">
-  <h2>Why I check the numbers</h2>
+<section class="why" id="questions">
+  <h2>What counts as knowing?</h2>
   <div>
-    <p>An instrument can give me the same answer ten times and be wrong ten times. That’s the difference between precision and accuracy, and one of the more humbling lessons of analytical chemistry.</p>
-    <p>I’ve made the same mistake in software. I built a map of Africa so detailed you could zoom in on a single community. What looked like local economic data was a national figure divided up according to where people lived.</p>
-    <p>If I expect someone to question a number they’re handed, I owe them a way to question mine. That’s why I publish the code, the sources and the corrections.</p>
+    <p>Growing up in Uganda, I knew that a few miles could make a world of difference to the price of a crop. A trader who travelled between towns could compare offers. A farmer might have to ask the very person buying the harvest what it was worth.</p>
+    <p>I built a prototype that answers a crop-price question with a place, a date and a source. The part I care most about is what happens when the last price is too old. The tool says it doesn’t know.</p>
+    <p>I learned how hard it is to live up to that standard building <a href="#atlas">Ubuntu Atlas</a>. I could zoom in on a small community and see what appeared to be its economic output. Divide by population and the local detail vanished. I’d given a national estimate the appearance of intimate knowledge of a place.</p>
+    <p>That bothers me for a very personal reason. I want to give that farmer a second opinion. With a beautiful enough map, I could easily become another trader asking to be taken at my word.</p>
+  </div>
+</section>
+<section class="why" id="reading">
+  <h2>In the margins</h2>
+  <div>
+    <p>I read history and philosophy for pleasure. Every so often a question follows me out of a book and into a piece of software.</p>
+    <p>Take <cite>The Tale of Genji</cite>. Readers have long noticed a shift in style in the final ten chapters. Is that evidence of a second author? How much would my own writing change over the years it takes to finish a novel?</p>
+    <p>For <a href="#unsettled">Unsettled</a>, I tried to write down what would change my mind. Before trusting a method to tell two authors apart, I’d want to see how often it mistakes one writer at different ages for two different people.</p>
+    <p>Then there’s football. I’m quite happy to spend ninety minutes watching a match and the rest of the evening arguing about five seconds of it.</p>
   </div>
 </section>
 
@@ -214,6 +225,6 @@
     <small>Molecules removed. A teaching sketch, not to scale.</small>
   </div>
 </dialog>
-<script src="site.js"></script>
+<script src="site.js?v=essay2"></script>
 </body>
 </html>

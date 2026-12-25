@@ -186,3 +186,12 @@ if (gallery) {
     if(e.key === 'ArrowRight') next.click()
   }
 }
+
+function revealLinkedProject() {
+  const project = Array.from(projects).find(item => '#' + item.id === location.hash)
+  if (project && project.hidden) {
+    filters[0].click()
+    project.scrollIntoView()
+  }
+}
+window.addEventListener('hashchange', revealLinkedProject)

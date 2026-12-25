@@ -155,3 +155,34 @@ filters.forEach((button,index) => button.onclick = () => {
   projects.forEach((project,i) => project.hidden = index !== 0 && !topics[i].includes(index))
 })
 document.querySelector('#demo').onclick = () => document.querySelector('dialog').showModal()
+
+const overlap = document.querySelector('.overlap')
+overlap.onclick = () => {
+  const range = document.querySelector('#range')
+  range.hidden = !range.hidden
+  overlap.setAttribute('aria-pressed', String(!range.hidden))
+  overlap.textContent = range.hidden ? 'Highlight overlapping scores' : 'Hide overlapping scores'
+}
+
+const gallery = document.querySelector('#gallery')
+if (gallery) {
+  const photos = [['poster.webp','Presenting the PD app study']]
+  const image = gallery.querySelector('img')
+  const [prev,next] = gallery.querySelectorAll('.pager button')
+  let current = 0
+  function displayPhoto(index) {
+    current = (index + photos.length) % photos.length
+    const [src,description] = photos[current]
+    image.src = src
+    image.alt = description
+    gallery.querySelector('span').textContent = description + ' · ' + (current+1) + ' / ' + photos.length
+    prev.hidden = next.hidden = photos.length === 1
+  }
+  document.querySelector('#expand').onclick = () => { displayPhoto(0); gallery.showModal() }
+  prev.onclick = () => displayPhoto(current-1)
+  next.onclick = () => displayPhoto(current+1)
+  gallery.onkeydown = e => {
+    if(e.key === 'ArrowLeft') prev.click()
+    if(e.key === 'ArrowRight') next.click()
+  }
+}

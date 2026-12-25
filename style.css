@@ -300,3 +300,13 @@ h1{font-size:clamp(74px,19vw,108px);margin-block:24px}
  .football{grid-template-columns:1fr}
  .pd:has(.feature) .txt{order:0}
 }
+
+.intro .copy{padding-block:clamp(36px,4vw,64px)}
+.intro h1{font-size:clamp(82px,8vw,112px)}
+.intro .copy p{max-width:31em;font-size:clamp(16px,1.24vw,18px);line-height:1.52}
+.intro .copy p+p{margin-top:14px}
+.intro .copy .question{font:400 clamp(26px,2.25vw,34px)/1.15 var(--serif);letter-spacing:-.025em;color:var(--ink);text-wrap:balance;max-width:20em}
+@media(max-width:760px){
+ .intro .copy{padding-bottom:0}
+ .intro h1{font-size:clamp(68px,19vw,108px)}
+}
